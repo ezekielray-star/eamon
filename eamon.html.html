@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLASSIFIED: The Business Model // For: eamonoodles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00f5ff;
+    --blue: #0066ff;
+    --purple: #9b00ff;
+    --green: #00ff88;
+    --red: #ff0055;
+    --dark: #020408;
+    --darker: #010204;
+    --card: rgba(0,245,255,0.04);
+    --border: rgba(0,245,255,0.15);
+    --text: #c8e8ff;
+    --dim: #4a6a88;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* SCANLINES */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* CANVAS BACKGROUND */
+  #particles-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* GRID OVERLAY */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* MAIN WRAPPER */
+  .wrapper { position: relative; z-index: 10; }
+
+  /* =================== HERO =================== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .classified-badge {
+    display: inline-block;
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    padding: 0.4rem 1.2rem;
+    margin-bottom: 2rem;
+    animation: pulse-red 2s infinite;
+    text-transform: uppercase;
+  }
+
+  @keyframes pulse-red {
+    0%, 100% { box-shadow: 0 0 8px var(--red); opacity: 1; }
+    50% { box-shadow: 0 0 20px var(--red); opacity: 0.7; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 40px rgba(0,245,255,0.4));
+  }
+
+  .hero-title-sub {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--dim);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .hero-subtitle span { color: var(--cyan); font-weight: 600; }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    padding: 0.9rem 2rem;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+
+  .btn:hover::before { transform: translateX(100%); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: #000;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(0,245,255,0.4);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 40px rgba(0,245,255,0.8), 0 0 80px rgba(0,245,255,0.3);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(0,245,255,0.1);
+    box-shadow: 0 0 20px rgba(0,245,255,0.3);
+    transform: translateY(-2px);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, var(--red), #880033);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(255,0,85,0.4);
+  }
+
+  .btn-danger:hover {
+    box-shadow: 0 0 40px rgba(255,0,85,0.8);
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .btn-purple {
+    background: linear-gradient(135deg, var(--purple), #5500aa);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(155,0,255,0.4);
+  }
+
+  .btn-purple:hover {
+    box-shadow: 0 0 40px rgba(155,0,255,0.8);
+    transform: translateY(-2px);
+  }
+
+  .btn-green {
+    background: linear-gradient(135deg, var(--green), #005533);
+    color: #000;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(0,255,136,0.4);
+  }
+
+  .btn-green:hover {
+    box-shadow: 0 0 40px rgba(0,255,136,0.8);
+    transform: translateY(-2px);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-indicator::after {
+    content: '▼';
+    color: var(--cyan);
+    animation: pulse-cyan 1s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes pulse-cyan {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* =================== SECTIONS =================== */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--cyan);
+    display: inline-block;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  .section-title .accent { color: var(--cyan); }
+
+  .section-body {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 720px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+
+  .divider-full {
+    max-width: 100%;
+    opacity: 0.3;
+  }
+
+  /* =================== TERMINAL =================== */
+  .terminal {
+    background: #000;
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 2rem 0;
+    box-shadow: 0 0 30px rgba(0,255,136,0.2), inset 0 0 30px rgba(0,0,0,0.5);
+  }
+
+  .terminal-header {
+    background: #0a1a0a;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgba(0,255,136,0.2);
+  }
+
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-red { background: #ff5f56; }
+  .dot-yellow { background: #ffbd2e; }
+  .dot-green { background: #27c93f; }
+
+  .terminal-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: #4a7a4a;
+    margin-left: 0.5rem;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--green);
+  }
+
+  .terminal-body .comment { color: #3a6a3a; }
+  .terminal-body .cmd { color: #fff; }
+  .terminal-body .output { color: #88bb88; }
+  .terminal-body .highlight { color: #ffcc00; }
+  .terminal-body .cyan { color: var(--cyan); }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--green);
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* =================== STAT CARDS =================== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--cyan);
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0,245,255,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .stat-card:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 30px rgba(0,245,255,0.15);
+    transform: translateY(-4px);
+  }
+
+  .stat-card:hover::after { opacity: 1; }
+
+  .stat-number {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--cyan);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--dim);
+    line-height: 1.5;
+  }
+
+  .stat-card.green-card::before { background: var(--green); }
+  .stat-card.green-card .stat-number { color: var(--green); }
+  .stat-card.purple-card::before { background: var(--purple); }
+  .stat-card.purple-card .stat-number { color: var(--purple); }
+  .stat-card.red-card::before { background: var(--red); }
+  .stat-card.red-card .stat-number { color: var(--red); }
+
+  /* =================== PROCESS =================== */
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 3rem 0;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--cyan), transparent);
+  }
+
+  .step {
+    display: flex;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    position: relative;
+  }
+
+  .step-num {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    border: 1px solid var(--cyan);
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cyan);
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s;
+  }
+
+  .step:hover .step-num {
+    background: var(--cyan);
+    color: #000;
+    box-shadow: 0 0 20px var(--cyan);
+  }
+
+  .step-content { flex: 1; }
+
+  .step-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-body {
+    font-size: 0.95rem;
+    color: var(--dim);
+    line-height: 1.7;
+  }
+
+  .step-body strong { color: var(--cyan); }
+
+  /* =================== CODE BLOCK =================== */
+  .code-block {
+    background: #000;
+    border: 1px solid rgba(0,245,255,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 2rem 0;
+    position: relative;
+  }
+
+  .code-header {
+    background: rgba(0,245,255,0.05);
+    padding: 0.6rem 1rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--dim);
+    border-bottom: 1px solid rgba(0,245,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .code-lang {
+    background: var(--cyan);
+    color: #000;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  pre {
+    padding: 1.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: #aaddcc;
+    overflow-x: auto;
+  }
+
+  .kw { color: #cc88ff; }
+  .fn { color: #88ccff; }
+  .str { color: #88ffaa; }
+  .cmt { color: #446655; }
+  .num { color: #ffcc44; }
+  .tag { color: #ff8844; }
+  .attr { color: #ffcc88; }
+
+  /* =================== EARNINGS CALCULATOR =================== */
+  .calc-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .calc-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple));
+  }
+
+  .calc-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+  }
+
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0,245,255,0.08);
+    font-size: 0.95rem;
+  }
+
+  .calc-row:last-child { border-bottom: none; }
+
+  .calc-label { color: var(--dim); }
+
+  .calc-value {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .calc-total {
+    font-size: 1.2rem;
+    color: var(--cyan);
+    margin-top: 0.5rem;
+    padding-top: 1rem !important;
+    border-top: 1px solid var(--cyan) !important;
+  }
+
+  .calc-total .calc-value {
+    font-size: 1.5rem;
+    color: var(--cyan);
+  }
+
+  /* =================== TIMELINE / AI TAKEOVER =================== */
+  .timeline {
+    position: relative;
+    margin: 3rem 0;
+    padding-left: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cyan) 0%, var(--purple) 50%, var(--red) 100%);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -3.4rem;
+    top: 0.2rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--cyan);
+    background: var(--dark);
+  }
+
+  .timeline-year {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-body {
+    font-size: 0.9rem;
+    color: var(--dim);
+    line-height: 1.6;
+  }
+
+  .timeline-item.danger .timeline-dot { border-color: var(--red); }
+  .timeline-item.danger .timeline-year { color: var(--red); }
+  .timeline-item.danger .timeline-title { color: var(--red); }
+  .timeline-item.warning .timeline-dot { border-color: #ffcc00; }
+  .timeline-item.warning .timeline-year { color: #ffcc00; }
+
+  /* =================== EASTER EGG BUTTONS ZONE =================== */
+  .fun-zone {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(0,245,255,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fun-zone::before {
+    content: 'INTERACTIVE TERMINAL // AUTHORIZED PERSONNEL ONLY';
+    position: absolute;
+    top: 1rem; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+
+  .fun-zone-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .fun-zone-sub {
+    color: var(--dim);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .button-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-box {
+    background: #060c14;
+    border: 1px solid var(--cyan);
+    max-width: 600px;
+    width: 100%;
+    padding: 2.5rem;
+    position: relative;
+    box-shadow: 0 0 60px rgba(0,245,255,0.2);
+    animation: modal-in 0.3s ease;
+  }
+
+  @keyframes modal-in {
+    from { transform: scale(0.9) translateY(20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .modal-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--dim);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--cyan); }
+
+  .modal-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+  }
+
+  .modal-body {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .modal-body a {
+    color: var(--cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* GLITCH EFFECT */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glitch::before {
+    animation: glitch-1 4s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+    transform: translateX(-2px);
+  }
+
+  .glitch::after {
+    animation: glitch-2 4s infinite;
+    clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%);
+    transform: translateX(2px);
+  }
+
+  @keyframes glitch-1 {
+    0%, 90%, 100% { transform: translateX(-2px); opacity: 0; }
+    92% { transform: translateX(-6px); opacity: 0.8; }
+    94% { transform: translateX(4px); opacity: 0.8; }
+    96% { transform: translateX(-2px); opacity: 0; }
+  }
+
+  @keyframes glitch-2 {
+    0%, 90%, 100% { transform: translateX(2px); opacity: 0; }
+    92% { transform: translateX(6px); opacity: 0.8; }
+    94% { transform: translateX(-4px); opacity: 0.8; }
+    96% { transform: translateX(2px); opacity: 0; }
+  }
+
+  /* ALERT BOX */
+  .alert {
+    border: 1px solid var(--red);
+    background: rgba(255,0,85,0.05);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin: 2rem 0;
+  }
+
+  .alert-icon {
+    color: var(--red);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .alert-body {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .alert-body strong { color: var(--red); }
+
+  /* QUOTE */
+  blockquote {
+    border-left: 3px solid var(--cyan);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(0,245,255,0.03);
+    font-style: italic;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--dim);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(0,245,255,0.1);
+    position: relative;
+    z-index: 10;
+  }
+
+  .footer-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.2em;
+  }
+
+  .footer-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+  }
+
+  /* NOTIFICATION */
+  .notification {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #060c14;
+    border: 1px solid var(--cyan);
+    padding: 1rem 1.5rem;
+    max-width: 320px;
+    z-index: 9000;
+    box-shadow: 0 0 30px rgba(0,245,255,0.2);
+    transform: translateX(110%);
+    transition: transform 0.4s ease;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--cyan);
+    border-radius: 2px;
+  }
+
+  .notification.show { transform: translateX(0); }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    margin: 2rem 0;
+  }
+
+  .progress-item {
+    margin-bottom: 1.2rem;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+
+  .progress-label span:last-child {
+    font-family: 'Orbitron', monospace;
+    color: var(--cyan);
+    font-size: 0.8rem;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: rgba(0,245,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    width: 0%;
+    transition: width 1.5s ease;
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0;
+    width: 20px; height: 100%;
+    background: linear-gradient(90deg, transparent, #fff);
+    opacity: 0.5;
+  }
+
+  /* FLOATING LABEL */
+  .floating-label {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    vertical-align: middle;
+    margin-left: 0.5rem;
+  }
+
+  /* TYPING ANIMATION */
+  .typing-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    color: var(--green);
+    border-right: 2px solid var(--green);
+    padding-right: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+    max-width: fit-content;
+    margin: 1rem 0;
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--green); }
+  }
+
+  /* HIDDEN NEON GLOW BG */
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(120px);
+    z-index: 0;
+  }
+
+  /* SECTION ACCENT */
+  .section-accent {
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,245,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* HACKED BANNER */
+  #hacked-banner {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 99999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  #hacked-banner.show { display: flex; }
+
+  .hacked-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    color: var(--red);
+    text-shadow: 0 0 40px var(--red), 0 0 80px rgba(255,0,85,0.5);
+    animation: flicker 0.5s infinite;
+    margin-bottom: 1rem;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    25% { opacity: 0.7; }
+    50% { opacity: 1; }
+    75% { opacity: 0.5; }
+  }
+
+  .hacked-sub {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--green);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+
+  /* SCROLL FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* TOOLTIP */
+  [data-tooltip] {
+    position: relative;
+  }
+
+  [data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0a1520;
+    border: 1px solid var(--cyan);
+    padding: 0.4rem 0.8rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--cyan);
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  /* MATRIX RAIN */
+  #matrix-canvas {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+  }
+
+  #matrix-canvas.show { display: block; }
+
+  .matrix-overlay-close {
+    display: none;
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+  }
+
+  .matrix-overlay-close.show { display: block; }
+
+  /* ACHIEVEMENT TOAST */
+  .achievement-toast {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: #0a0a00;
+    border: 1px solid gold;
+    padding: 1rem 1.5rem;
+    max-width: 340px;
+    z-index: 9500;
+    box-shadow: 0 0 30px rgba(255,215,0,0.3);
+    transform: translateX(120%);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Share Tech Mono', monospace;
+    border-radius: 2px;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .achievement-toast.show { transform: translateX(0); }
+  .achievement-icon { font-size: 2rem; flex-shrink: 0; }
+  .achievement-content {}
+  .achievement-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: gold;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .achievement-name {
+    font-size: 0.9rem;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .achievement-desc { font-size: 0.75rem; color: #888; line-height: 1.4; }
+
+  /* BTN YELLOW/GOLD */
+  .btn-gold {
+    background: linear-gradient(135deg, #ffcc00, #aa8800);
+    color: #000;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(255,204,0,0.4);
+  }
+  .btn-gold:hover {
+    box-shadow: 0 0 40px rgba(255,204,0,0.8);
+    transform: translateY(-2px);
+  }
+  .btn-orange {
+    background: linear-gradient(135deg, #ff6600, #882200);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(255,102,0,0.4);
+  }
+  .btn-orange:hover {
+    box-shadow: 0 0 40px rgba(255,102,0,0.8);
+    transform: translateY(-2px);
+  }
+
+  /* SPINNING BUTTON */
+  @keyframes spin-once {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(720deg); }
+  }
+  .spin-anim { animation: spin-once 0.6s ease; }
+
+  /* KONAMI FLASH */
+  @keyframes rainbow-flash {
+    0%   { background: #ff0055; }
+    16%  { background: #ff6600; }
+    33%  { background: #ffcc00; }
+    50%  { background: #00ff88; }
+    66%  { background: #00f5ff; }
+    83%  { background: #9b00ff; }
+    100% { background: #ff0055; }
+  }
+
+  #konami-flash {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99997;
+    animation: rainbow-flash 0.3s infinite;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  #konami-flash.show { display: block; }
+
+  /* RANDOM BUTTON SHAKE */
+  @keyframes btn-nope {
+    0%,100% { transform: translateX(0); }
+    15% { transform: translateX(-8px) rotate(-2deg); }
+    30% { transform: translateX(8px) rotate(2deg); }
+    45% { transform: translateX(-6px); }
+    60% { transform: translateX(6px); }
+    75% { transform: translateX(-3px); }
+  }
+  .btn-shake { animation: btn-nope 0.5s ease; }
+
+  /* ROAST TICKER */
+  .roast-ticker {
+    background: rgba(255,0,85,0.08);
+    border-top: 1px solid rgba(255,0,85,0.2);
+    border-bottom: 1px solid rgba(255,0,85,0.2);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.6rem 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--red);
+    position: relative;
+  }
+  .roast-ticker-inner {
+    display: inline-block;
+    animation: ticker-scroll 35s linear infinite;
+  }
+  @keyframes ticker-scroll {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  @media (max-width: 640px) {
+    .hero-cta-group { flex-direction: column; align-items: center; }
+    .button-grid { flex-direction: column; align-items: center; }
+    .btn { width: 100%; max-width: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+<canvas id="matrix-canvas"></canvas>
+<div class="grid-bg"></div>
+<div id="notification" class="notification"></div>
+<div id="achievement-toast" class="achievement-toast">
+  <div class="achievement-icon" id="ach-icon">🏆</div>
+  <div class="achievement-content">
+    <div class="achievement-label">🔔 Achievement Unlocked</div>
+    <div class="achievement-name" id="ach-name"></div>
+    <div class="achievement-desc" id="ach-desc"></div>
+  </div>
+</div>
+<div id="konami-flash"></div>
+<div id="hacked-banner">
+  <div class="hacked-title">HACKED</div>
+  <div class="hacked-sub">just kidding lmao. you fell for it.<br>i'm just a businessman now 😎</div>
+  <br><br>
+  <button class="btn btn-primary" onclick="document.getElementById('hacked-banner').classList.remove('show')">CLOSE</button>
+</div>
+
+<button class="matrix-overlay-close" id="matrix-close">
+  <button class="btn btn-danger" onclick="closeMatrix()">EXIT MATRIX</button>
+</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- =================== HERO =================== -->
+  <div id="hero">
+    <div class="glow-orb" style="width:600px;height:600px;background:radial-gradient(circle,rgba(0,102,255,0.12),transparent);top:-100px;left:-100px;"></div>
+    <div class="glow-orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(0,245,255,0.08),transparent);bottom:0;right:-50px;"></div>
+
+    <div class="classified-badge">⚠ CLASSIFIED DOSSIER // RECIPIENT: EAMONOODLES ⚠</div>
+    <div class="hero-eyebrow">// TRANSMISSION INCOMING — NODE: NOT_MY_CUP_OF_TEA</div>
+    <h1 class="hero-title glitch" data-text="THE HUSTLE">THE HUSTLE</h1>
+    <div class="hero-title-sub">AI-Powered Web Agency // Est. Yesterday</div>
+    <p class="hero-subtitle">
+      No, I wasn't <span>hacked again</span>. I just found something more powerful than any exploit:<br>
+      a legitimate, scalable, AI-assisted business model that made <span>$1,000 in under 3 hours</span>.
+      <br>Read carefully. You'll understand.
+    </p>
+    <div class="hero-cta-group">
+      <button class="btn btn-primary" onclick="scrollToSection('the-model')">VIEW THE MODEL →</button>
+      <button class="btn btn-secondary" onclick="scrollToSection('eamon-zone')">🎯 FOR YOU, EAMON</button>
+    </div>
+    <div class="scroll-indicator">SCROLL TO DECRYPT</div>
+  </div>
+
+  <div class="divider divider-full"></div>
+
+  <!-- ROAST TICKER -->
+  <div class="roast-ticker">
+    <span class="roast-ticker-inner">
+      ⚠ EAMON ALERT: "did u get hacked again" — still not hacked, still making money &nbsp;&nbsp;&nbsp;///&nbsp;&nbsp;&nbsp;
+      💀 SYSTEM NOTICE: Eamon's job description has an expiry date — see Section 06 &nbsp;&nbsp;&nbsp;///&nbsp;&nbsp;&nbsp;
+      🫖 NotMyCupOfTea LLC earned more this afternoon than some people earn in a week &nbsp;&nbsp;&nbsp;///&nbsp;&nbsp;&nbsp;
+      🤖 AI wrote this ticker. AI built this site. AI is taking over. Good morning. &nbsp;&nbsp;&nbsp;///&nbsp;&nbsp;&nbsp;
+      📺 eamonoodles YouTube channel: currently operated by a human. For now. &nbsp;&nbsp;&nbsp;///&nbsp;&nbsp;&nbsp;
+      🧠 Fun fact: the person reading this knows more about code than the person who made this site. That person made $1,000 today. &nbsp;&nbsp;&nbsp;///&nbsp;&nbsp;&nbsp;
+      ☠ PROJECTED OBITUARY: "Cybersecurity Analyst (Traditional)" — est. 1990s, dec. ~2031 &nbsp;&nbsp;&nbsp;///&nbsp;&nbsp;&nbsp;
+      💸 $500 × ∞ = retirement. It's just math, Eamon. &nbsp;&nbsp;&nbsp;///&nbsp;&nbsp;&nbsp;
+    </span>
+  </div>
+  <section id="the-model" class="fade-in">
+    <div class="section-label">01 — THE MARKET GAP</div>
+    <h2 class="section-title">The <span class="accent">Invisible</span> Gold Mine</h2>
+    <p class="section-body">
+      There are over 33 million small businesses in the United States alone. Right now, a staggering number of them are completely offline — no website, no digital presence, nothing. This isn't a niche problem. It's a generational blind spot. And it represents one of the most accessible wealth-creation opportunities of the current decade.
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="stat-number" data-target="27" data-suffix="%">0%</div>
+        <div class="stat-label">of small businesses in 2025 still have NO website — invisible to 81% of online consumers</div>
+      </div>
+      <div class="stat-card green-card fade-in">
+        <div class="stat-number" data-target="81" data-suffix="%">0%</div>
+        <div class="stat-label">of consumers research businesses online before making a purchase decision</div>
+      </div>
+      <div class="stat-card purple-card fade-in">
+        <div class="stat-number" data-target="2.3" data-suffix="B" data-decimal>0</div>
+        <div class="stat-label">USD — the global website builder market size in 2025, growing at 10%+ per year</div>
+      </div>
+      <div class="stat-card red-card fade-in">
+        <div class="stat-number" data-target="31" data-suffix="%">0%</div>
+        <div class="stat-label">of US shoppers have <em>decided against</em> a business simply because it had no website</div>
+      </div>
+    </div>
+
+    <blockquote>
+      "Small businesses with a website grow roughly 2× faster than those without. A professional online presence isn't optional — it's the cost of entry."
+      <cite>— Marketing LTB, 2025 Small Business Website Statistics Analysis</cite>
+    </blockquote>
+
+    <p class="section-body">
+      The average web agency charges <strong style="color:var(--cyan)">$2,000–$10,000+</strong> for a basic business website. Meanwhile, most small local business owners — a barber, a florist, a mechanic — have no idea how to build one, no relationship with a developer, and no real digital budget. They're stuck. That's where the model comes in.
+    </p>
+  </section>
+
+  <div class="divider" style="max-width:1100px;margin:0 auto;opacity:0.3;"></div>
+
+  <!-- =================== THE METHOD =================== -->
+  <section id="the-method" class="fade-in">
+    <div class="section-label">02 — THE METHODOLOGY</div>
+    <h2 class="section-title">Five Steps.<br><span class="accent">One Hour.</span> Real Money.</h2>
+    <p class="section-body">This isn't a get-rich-quick scheme. It's a lean, repeatable acquisition and delivery pipeline optimized for speed and margin. Here's the exact playbook, broken down.</p>
+
+    <div class="process-steps">
+      <div class="step fade-in">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-title">PROSPECT IDENTIFICATION</div>
+          <div class="step-body">Search Google Maps, Yelp, or local directories for small businesses in your city. Filter for ones with no website listed — you'll find them in minutes. Target industries like food, beauty, trades, fitness, and retail. <strong>Time investment: ~20 minutes.</strong></div>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-title">AI-ASSISTED PROTOTYPE GENERATION</div>
+          <div class="step-body">Use Claude or ChatGPT to generate a complete HTML/CSS/JS website prototype for each business. Provide the business name, type, and any details from their social media. The AI handles layout, copywriting, and structure. <strong>Time investment: ~10 minutes per site.</strong></div>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-title">FREE HOSTING & DEMO DEPLOYMENT</div>
+          <div class="step-body">Push the generated HTML to a <strong>GitHub Pages</strong> repository (free, permanent, custom URL). This gives every prospect a live, shareable demo link instantly — no backend needed, no cost, fully viewable on any device. <strong>Time investment: ~5 minutes per site.</strong></div>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-title">WARM OUTREACH WITH PROOF-OF-WORK</div>
+          <div class="step-body">Contact each business owner directly (call, email, or walk in). Lead with the live demo link. No cold pitch — you already built them something. This shifts the dynamic entirely. You're not selling; you're delivering. <strong>Conversion rate: 1-in-5 to 1-in-3 on average.</strong></div>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <div class="step-title">DELIVERY & PAYMENT</div>
+          <div class="step-body">On acceptance, refine the site with their real content, photos, and branding. Deploy to a custom domain (purchase via Namecheap, ~$12/year). Charge <strong>$300–$800</strong> — drastically cheaper than agencies, impossibly convenient for them, and nearly pure margin for you.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="max-width:1100px;margin:0 auto;opacity:0.3;"></div>
+
+  <!-- =================== THE CODE =================== -->
+  <section id="proof-of-work" class="fade-in">
+    <div class="section-label">03 — PROOF OF CONCEPT</div>
+    <h2 class="section-title">What the AI Actually<br><span class="accent">Builds</span></h2>
+    <p class="section-body" style="margin-bottom:2rem;">Here's a real example of the kind of HTML structure the AI generates for a client. Clean, semantic, mobile-first, functional. Zero human coding required — just a well-crafted prompt.</p>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yellow"></div>
+        <div class="dot dot-green"></div>
+        <span class="terminal-title">claude-ai // prompt session — demo_site_generator.sh</span>
+      </div>
+      <div class="terminal-body">
+        <span class="comment"># Step 1: Write the prompt</span><br>
+        <span class="cmd">$ echo "Build a modern, mobile-responsive HTML website for 'Mike's Auto Shop'</span><br>
+        <span class="cmd">&nbsp;&nbsp;in Vancouver, BC. Include: hero, services, about, contact form,</span><br>
+        <span class="cmd">&nbsp;&nbsp;Google Maps embed placeholder, and booking CTA. Dark color scheme." | claude</span><br>
+        <br>
+        <span class="highlight">[AI RESPONSE — 247 lines of clean HTML/CSS generated in 4 seconds]</span><br>
+        <br>
+        <span class="comment"># Step 2: Push to GitHub Pages</span><br>
+        <span class="cmd">$ git init &amp;&amp; git add . &amp;&amp; git commit -m "init: Mike's Auto Shop demo"</span><br>
+        <span class="output">✓ Initialized repository</span><br>
+        <span class="cmd">$ git push origin main</span><br>
+        <span class="output">✓ Deployed to: <span class="cyan">https://yourname.github.io/mikes-auto-shop</span></span><br>
+        <br>
+        <span class="comment"># Step 3: Send the link. Wait for reply.</span><br>
+        <span class="cmd">$ curl -X POST /send-demo --data "owner=Mike&url=github.io/mikes-auto-shop"</span><br>
+        <span class="highlight">[2 hours later: "how much for the real thing?"]</span><br>
+        <span class="highlight">[response: "$500. I'll have it done by Friday."]</span><br>
+        <span class="highlight">[status: 💸 PAID]</span><br>
+        <span class="cursor-blink"></span>
+      </div>
+    </div>
+
+    <div class="code-block fade-in">
+      <div class="code-header">
+        <span>index.html — AI-generated client site example (excerpt)</span>
+        <span class="code-lang">HTML</span>
+      </div>
+      <pre><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="str">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="str">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="str">"viewport"</span> <span class="attr">content</span>=<span class="str">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Mike's Auto Shop — Vancouver, BC<span class="tag">&lt;/title&gt;</span>
+  <span class="cmt">&lt;!-- AI-generated: responsive, SEO-ready, accessible --&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="cmt">&lt;!-- HERO SECTION --&gt;</span>
+  <span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="str">"hero"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Vancouver's Most Trusted Auto Shop<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Expert repairs, honest pricing, same-day service.<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="str">"#book"</span> <span class="attr">class</span>=<span class="str">"cta-btn"</span><span class="tag">&gt;</span>Book Appointment<span class="tag">&lt;/a&gt;</span>
+  <span class="tag">&lt;/section&gt;</span>
+
+  <span class="cmt">&lt;!-- SERVICES GRID --&gt;</span>
+  <span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="str">"services"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"service-card"</span><span class="tag">&gt;</span>🔧 Oil Changes<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"service-card"</span><span class="tag">&gt;</span>🚗 Brake Service<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"service-card"</span><span class="tag">&gt;</span>⚡ Diagnostics<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/section&gt;</span>
+
+  <span class="cmt">&lt;!-- CONTACT FORM --&gt;</span>
+  <span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="str">"contact"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="str">"https://formspree.io/f/xxx"</span> <span class="attr">method</span>=<span class="str">"POST"</span><span class="tag">&gt;</span>
+      <span class="cmt">&lt;!-- Free contact form endpoint, no backend needed --&gt;</span>
+      <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"text"</span> <span class="attr">name</span>=<span class="str">"name"</span> <span class="attr">placeholder</span>=<span class="str">"Your Name"</span> <span class="attr">required</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="str">"submit"</span><span class="tag">&gt;</span>Send Message<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/form&gt;</span>
+  <span class="tag">&lt;/section&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+    </div>
+
+    <p class="section-body">The AI generates this — and much more — in seconds. Your job is <em>business development and delivery</em>, not coding. You're the entrepreneur. The AI is the workforce.</p>
+  </section>
+
+  <div class="divider" style="max-width:1100px;margin:0 auto;opacity:0.3;"></div>
+
+  <!-- =================== EARNINGS =================== -->
+  <section id="earnings" class="fade-in">
+    <div class="section-label">04 — FINANCIAL PROJECTIONS</div>
+    <h2 class="section-title">What This <span class="accent">Actually</span> Scales To</h2>
+    <p class="section-body" style="margin-bottom:2rem;">Let's run the numbers conservatively. One outreach session per week. A 30% conversion rate. $500 per closed client. The math is unsettling.</p>
+
+    <div class="calc-card fade-in">
+      <div class="calc-title">// EARNINGS PROJECTION MODEL v1.0</div>
+      <div class="calc-row">
+        <span class="calc-label">Prospects contacted per session</span>
+        <span class="calc-value">5</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Conversion rate (conservative)</span>
+        <span class="calc-value">30%</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Avg. sites closed per session</span>
+        <span class="calc-value">1–2</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Revenue per site</span>
+        <span class="calc-value">$500</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Time per site (build + delivery)</span>
+        <span class="calc-value">~2–3 hrs</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Overhead / tool cost</span>
+        <span class="calc-value">~$0</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Weekly earning potential (1 session)</span>
+        <span class="calc-value">$500–$1,000</span>
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Monthly (4 sessions)</span>
+        <span class="calc-value">$2,000–$4,000</span>
+      </div>
+      <div class="calc-row calc-total">
+        <span class="calc-label">Annual at scale (2 sessions/week)</span>
+        <span class="calc-value">$52,000+</span>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap fade-in">
+      <div class="progress-item">
+        <div class="progress-label"><span>Profit Margin</span><span>~95%</span></div>
+        <div class="progress-track"><div class="progress-fill" data-width="95"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Time Required per $1K</span><span>~3 Hours</span></div>
+        <div class="progress-track"><div class="progress-fill" data-width="15" style="background:linear-gradient(90deg,var(--green),#00aa55);"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Market Saturation Risk</span><span>LOW</span></div>
+        <div class="progress-track"><div class="progress-fill" data-width="8" style="background:linear-gradient(90deg,var(--red),#880033);"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Scalability Potential</span><span>EXTREME</span></div>
+        <div class="progress-track"><div class="progress-fill" data-width="90" style="background:linear-gradient(90deg,var(--purple),var(--blue));"></div></div>
+      </div>
+    </div>
+
+    <div class="alert fade-in">
+      <div class="alert-icon">⚠</div>
+      <div class="alert-body">
+        <strong>Compare this to a traditional agency quote:</strong> Squarespace/Wix premium plans cost businesses $240–$540/year in perpetuity, offer zero customization, and still require the owner to build it themselves. A custom freelance site from a human dev typically starts at $2,000–$5,000 with a 2–6 week wait. Offering $500 with a <em>same-week delivery</em> isn't just competitive — it's a no-brainer for the client.
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="max-width:1100px;margin:0 auto;opacity:0.3;"></div>
+
+  <!-- =================== AI IS THE FUTURE =================== -->
+  <section id="ai-future" class="fade-in">
+    <div class="section-label">05 — THE BIGGER PICTURE</div>
+    <h2 class="section-title">AI Isn't Coming.<br><span class="accent">It's Already Here.</span></h2>
+    <p class="section-body" style="margin-bottom:2rem;">
+      Here's the thing about being a "tech pro": knowing how the engine works means nothing if someone else is driving the car. AI has fundamentally changed who gets to build things. The barrier isn't coding anymore — it's execution and business sense. And that shift is accelerating fast.
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="stat-number" data-target="15.7" data-suffix="T" data-decimal>0</div>
+        <div class="stat-label">USD projected AI contribution to the global economy by 2030 (PwC)</div>
+      </div>
+      <div class="stat-card green-card fade-in">
+        <div class="stat-number" data-target="65" data-suffix="%">0%</div>
+        <div class="stat-label">of small businesses plan to invest in AI tools within the next 12 months</div>
+      </div>
+      <div class="stat-card purple-card fade-in">
+        <div class="stat-number" data-target="64" data-suffix="%">0%</div>
+        <div class="stat-label">of business owners expect AI proficiency to appear in future job listings as a requirement</div>
+      </div>
+    </div>
+
+    <blockquote>
+      "The greatest risk isn't that AI will replace workers — it's that workers who use AI will replace those who don't."
+      <cite>— Widely attributed across major management consulting firms, 2024–2025</cite>
+    </blockquote>
+
+    <p class="section-body">
+      This model isn't just a side hustle — it's a glimpse at a future where <strong style="color:var(--cyan)">intelligence is democratized</strong>. Anyone with initiative, a browser, and a basic understanding of human needs can now deliver professional-grade digital products. That's the paradigm shift. Not "AI takes jobs." It's "AI gives leverage to whoever's willing to use it first."
+    </p>
+  </section>
+
+  <div class="divider" style="max-width:1100px;margin:0 auto;opacity:0.3;"></div>
+
+  <!-- =================== EAMON ZONE =================== -->
+  <section id="eamon-zone" class="fade-in">
+    <div class="section-label">06 — PRIORITY TRANSMISSION // EYES ONLY</div>
+    <h2 class="section-title">Specifically For<br><span class="accent">You, Eamon.</span></h2>
+    <p class="section-body" style="margin-bottom:2rem;">
+      You've worked in AI. You've worked in cybersecurity. You've been writing code since most people your age were writing essays. You know more about what's under the hood than 99.9% of the people on this planet. So why am I, a guy who "can't code for shit," explaining a tech business to <em>you</em>? Simple: because knowing the tech isn't the same as knowing the business. Welcome to the new economy.
+    </p>
+
+    <div class="alert" style="border-color:var(--purple);background:rgba(155,0,255,0.05);">
+      <div class="alert-icon" style="color:var(--purple);">🎯</div>
+      <div class="alert-body">
+        <strong style="color:var(--purple);">THE TWIST:</strong> You have a significant advantage here. You understand how AI models work, can write better prompts than most, can actually read and debug the code output, and could theoretically build a much more sophisticated version of this pipeline. I'm running this with zero technical background. Imagine what you could do with yours.
+      </div>
+    </div>
+
+    <!-- EAMON TIMELINE / AI JOB PREDICTION -->
+    <h3 style="font-family:'Orbitron',monospace;font-size:1.2rem;color:var(--cyan);margin:3rem 0 1.5rem;letter-spacing:0.05em;">// PROJECTED TIMELINE: YOUR FIELD</h3>
+
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2020–2024</div>
+        <div class="timeline-title">Cybersecurity Is Booming</div>
+        <div class="timeline-body">Record demand. Security engineers and AI specialists command some of the highest salaries in tech. You're in a golden era, and you know it.</div>
+      </div>
+      <div class="timeline-item warning fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2025–2027</div>
+        <div class="timeline-title">AI-Augmented Security Teams</div>
+        <div class="timeline-body">AI begins automating vulnerability scanning, threat detection, incident response, and log analysis. Teams shrink. The humans left are the ones who <em>manage</em> the AI, not the ones doing rote security work.</div>
+      </div>
+      <div class="timeline-item danger fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2028–2031 ⚠</div>
+        <div class="timeline-title">Autonomous Threat Response</div>
+        <div class="timeline-body">AI systems begin autonomously patching, isolating, and responding to threats in real time — faster than any human team. Gartner projects AI will handle 75% of routine security operations by 2030. The humans who remain are strategists, not operators.</div>
+      </div>
+      <div class="timeline-item danger fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">~2030–2033 💀 <span style="font-size:0.7em;color:#ff000088;">[ESTIMATED]</span></div>
+        <div class="timeline-title">Your Job Description Changes — A Lot</div>
+        <div class="timeline-body">By this point, the "cybersecurity analyst" role as it exists today may be largely absorbed by AI orchestration platforms. What survives is high-level strategy, red-teaming, and AI governance. The question isn't whether this happens — it's <em>who you are when it does</em>. Businessmen tend to do okay.</div>
+      </div>
+    </div>
+
+    <p class="section-body" style="margin-top:2rem;">
+      This isn't shade — it's a projection based on industry data. The same trend hit accountants, radiologists, paralegals, and now it's IT's turn. The ones who win are the ones already building outside their current role. Sound familiar? Maybe learn from the guy who made $1K before lunch.
+    </p>
+  </section>
+
+  <div class="divider" style="max-width:1100px;margin:0 auto;opacity:0.3;"></div>
+
+  <!-- =================== FUN BUTTONS =================== -->
+  <section class="fade-in" style="max-width:1100px;">
+    <div class="fun-zone">
+      <div class="fun-zone-title">// INTERACTIVE CONSOLE</div>
+      <div class="fun-zone-sub">DISCLAIMER: These buttons are completely safe. Probably.</div>
+
+      <div class="button-grid">
+        <button class="btn btn-primary" onclick="showYouTube()" data-tooltip="Totally not a rick roll">
+          👁 VIEW EAMON'S YOUTUBE
+        </button>
+        <button class="btn btn-danger" onclick="triggerHacked()">
+          ☠ AM I HACKED AGAIN??
+        </button>
+        <button class="btn btn-purple" onclick="showMatrix()">
+          💊 TAKE THE RED PILL
+        </button>
+        <button class="btn btn-secondary" onclick="showJobPrediction()">
+          📅 PREDICT MY JOB'S DEATH
+        </button>
+        <button class="btn btn-green" onclick="showEarnings()">
+          💰 SHOW ME THE MONEY
+        </button>
+        <button class="btn btn-secondary" onclick="showSecret()">
+          🔒 TOP SECRET MESSAGE
+        </button>
+        <button class="btn btn-danger" onclick="showCyberAdvice()">
+          🛡 CYBER PRO ADVICE
+        </button>
+        <button class="btn btn-purple" onclick="showWhosBetter()">
+          ⚔ WHO'S THE REAL TECH BRO?
+        </button>
+        <button class="btn btn-gold" onclick="grantAchievement('first_click','🖱️ Clicker','You clicked a button. Groundbreaking. Your years of CS training finally paid off.')">
+          🏆 CLAIM FREE ACHIEVEMENT
+        </button>
+        <button class="btn btn-orange" onclick="showEamonIQ()">
+          🧠 CALCULATE EAMON'S IQ
+        </button>
+        <button class="btn btn-danger" onclick="showObituaryGen()">
+          ☠ GENERATE JOB OBITUARY
+        </button>
+        <button class="btn btn-green" onclick="showHoroscopeEamon()">
+          🔮 EAMON'S TECH HOROSCOPE
+        </button>
+        <button class="btn btn-secondary" onclick="showDontClick(this)">
+          🚫 DO NOT CLICK THIS
+        </button>
+        <button class="btn btn-gold" onclick="showLinkedIn()">
+          💼 EAMON'S LINKEDIN BIO (AI WROTE IT)
+        </button>
+        <button class="btn btn-purple" onclick="showEamonEmail()">
+          📧 COLD EMAIL TO EAMON
+        </button>
+        <button class="btn btn-orange" onclick="showSpinWheel()">
+          🎰 SPIN THE HUSTLE WHEEL
+        </button>
+        <button class="btn btn-danger" id="btn-self-destruct" onclick="showSelfDestruct(this)">
+          💥 SELF DESTRUCT (DO NOT PRESS)
+        </button>
+        <button class="btn btn-green" onclick="showTechTranslator()">
+          🤓 EAMON-TO-ENGLISH TRANSLATOR
+        </button>
+        <button class="btn btn-gold" onclick="showSurvivalGuide()">
+          📖 AI APOCALYPSE SURVIVAL GUIDE
+        </button>
+        <button class="btn btn-secondary" onclick="showRoastGenerator()">
+          🔥 RANDOM ROAST GENERATOR
+        </button>
+        <button class="btn btn-primary" onclick="showBusinessCard()">
+          🪪 MY BUSINESS CARD
+        </button>
+        <button class="btn btn-purple" onclick="konamiActivate()">
+          👾 KONAMI CODE TRIBUTE
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="max-width:1100px;margin:0 auto;opacity:0.3;"></div>
+
+  <!-- =================== CONCLUSION =================== -->
+  <section class="fade-in" style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">07 — CLOSING STATEMENT</div>
+    <h2 class="section-title" style="font-size:clamp(2rem,5vw,4rem);">Not Hacked.<br><span class="accent">Just Winning.</span></h2>
+    <p style="font-size:1.05rem;color:var(--dim);max-width:600px;margin:0 auto 3rem;line-height:1.8;">
+      I found a gap in the market. I used the most powerful tool available to me. I delivered real value to real businesses. I got paid. That's called entrepreneurship. And the beautiful thing? This is just day one.
+    </p>
+    <div class="hero-cta-group" style="justify-content:center;">
+      <button class="btn btn-primary" onclick="showNotification('Respect acknowledged. 🤝 The future is bright.')">ACKNOWLEDGE RESPECT</button>
+      <button class="btn btn-secondary" onclick="window.open('https://www.youtube.com/channel/UC2LB0h59I8jVJ_3AssD_MRA','_blank')">FOLLOW THE JOURNEY, EAMON 📺</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">NOT_MY_CUP_OF_TEA // WEB DIVISION</div>
+    <div class="footer-tag">$1,000 earned // < 3 hours // 100% legitimate // 0% hacks // AI-powered // 2025</div>
+    <br>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--dim);margin-top:0.5rem;">
+      This document was built using AI assistance as a demonstration of the exact model described within. Meta? Yes. Intentional? Absolutely.
+    </div>
+  </footer>
+
+</div><!-- /wrapper -->
+
+<script>
+// =================== PARTICLES ===================
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let W, H;
+
+function resizeCanvas() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.size = Math.random() * 1.5 + 0.3;
+    this.opacity = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.5 ? '0,245,255' : '0,102,255';
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(0,245,255,${0.08 * (1 - dist/120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawConnections();
+  requestAnimationFrame(animate);
+}
+animate();
+
+// =================== MATRIX RAIN ===================
+const matrixCanvas = document.getElementById('matrix-canvas');
+const mCtx = matrixCanvas.getContext('2d');
+let matrixInterval;
+
+function showMatrix() {
+  matrixCanvas.width = window.innerWidth;
+  matrixCanvas.height = window.innerHeight;
+  matrixCanvas.classList.add('show');
+  document.getElementById('matrix-close').classList.add('show');
+  const cols = Math.floor(matrixCanvas.width / 16);
+  const drops = new Array(cols).fill(1);
+  const chars = 'アイウエオカキクケコABCDEFGH01001010NOTMYCUPOFTEA';
+  matrixInterval = setInterval(() => {
+    mCtx.fillStyle = 'rgba(0,0,0,0.05)';
+    mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+    mCtx.fillStyle = '#00ff88';
+    mCtx.font = '14px Share Tech Mono, monospace';
+    drops.forEach((y, i) => {
+      const char = chars[Math.floor(Math.random() * chars.length)];
+      mCtx.fillText(char, i * 16, y * 16);
+      if (y * 16 > matrixCanvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    });
+  }, 33);
+  showNotification('You took the red pill. Welcome to reality.');
+}
+
+function closeMatrix() {
+  matrixCanvas.classList.remove('show');
+  document.getElementById('matrix-close').classList.remove('show');
+  clearInterval(matrixInterval);
+  mCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+}
+
+// =================== SCROLL ANIMATIONS ===================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Trigger stat counter if applicable
+      const statNums = entry.target.querySelectorAll('[data-target]');
+      statNums.forEach(animateCounter);
+      // Trigger progress bars
+      const bars = entry.target.querySelectorAll('.progress-fill');
+      bars.forEach(bar => {
+        setTimeout(() => {
+          bar.style.width = bar.getAttribute('data-width') + '%';
+        }, 200);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// =================== COUNTER ANIMATION ===================
+function animateCounter(el) {
+  if (el.dataset.animated) return;
+  el.dataset.animated = true;
+  const target = parseFloat(el.getAttribute('data-target'));
+  const suffix = el.getAttribute('data-suffix') || '';
+  const isDecimal = el.hasAttribute('data-decimal');
+  const duration = 2000;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = target * eased;
+    el.textContent = isDecimal ? current.toFixed(1) + suffix : Math.round(current) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = (isDecimal ? target.toFixed(1) : target) + suffix;
+  }
+  requestAnimationFrame(update);
+}
+
+// Also trigger for any visible stats on load
+document.querySelectorAll('[data-target]').forEach(el => {
+  const rect = el.getBoundingClientRect();
+  if (rect.top < window.innerHeight) animateCounter(el);
+});
+
+// =================== NOTIFICATION ===================
+function showNotification(msg) {
+  const n = document.getElementById('notification');
+  n.textContent = '> ' + msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 4000);
+}
+
+// =================== MODAL ===================
+function openModal(title, body) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = body;
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// =================== SCROLL TO ===================
+function scrollToSection(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+// =================== ACHIEVEMENTS ===================
+const unlockedAchievements = new Set();
+const achievements = {
+  first_click:    { icon:'🖱️', name:'Clicker',             desc:"You clicked a button. Groundbreaking. Your years of CS training finally paid off." },
+  matrix_taken:   { icon:'💊', name:'Red Pill Enjoyer',     desc:"You chose to see how deep the rabbit hole goes. Spoiler: it ends at a $500 website." },
+  hacked_again:   { icon:'💀', name:'Totally Hacked',       desc:"Not hacked. Never hacked. Stop asking. Achievement granted anyway." },
+  prediction_fan: { icon:'📅', name:'Actuarial Anxiety',    desc:"Congrats on looking up your own job's death certificate. How are you feeling?" },
+  rich_dreams:    { icon:'💸', name:'Show Me The Money',    desc:"$1,000 in 3 hours. Meanwhile your hourly rate is... let's not." },
+  secret_reader:  { icon:'🔓', name:'Classified Breach',    desc:"You read a top secret message. The NSA has been notified. Just kidding. Maybe." },
+  cyber_humbled:  { icon:'🛡️', name:'Cyber Humbled',        desc:"A guy who can't code gave you tech advice. And it landed. Respect the hustle." },
+  truth_seeker:   { icon:'⚔️', name:'Result: Draw*',        desc:"Neither of you are winning every category. One of you is winning today. One of you is not." },
+  dont_click:     { icon:'🚨', name:'Told You So',          desc:"We literally told you not to click it. You have a cybersecurity background. Incredible." },
+  spin_winner:    { icon:'🎰', name:'Wheel Spinner',        desc:"Fortune favours the bold. Or in this case, the clicking." },
+  self_destructor:{ icon:'💥', name:'Absolute Menace',      desc:"You pressed the self destruct button. Your therapist would not be surprised." },
+  konami_legend:  { icon:'👾', name:'Retro Legend',         desc:"Up up down down left right left right B A. Old habits die hard." },
+  iq_checked:     { icon:'🧠', name:'IQ Inquisitor',        desc:"You measured someone else's intelligence instead of using your own. Bold strategy." },
+  obituary_read:  { icon:'⚰️', name:'Eulogy Enjoyer',       desc:"You attended the funeral for a job that hasn't died yet. Morbid. Relatable." },
+  horoscope:      { icon:'🔮', name:'Cosmic Realignment',   desc:"Mercury is in retrograde. Your pension is too. The stars are apologetic." },
+  linkedin_lol:   { icon:'💼', name:'Corporate Dread',      desc:"You read a LinkedIn bio. You felt something. You're not sure what." },
+  roast_veteran:  { icon:'🔥', name:'Roast Veteran',        desc:"You've been roasted so many times this session you're basically medium-well." },
+};
+
+function grantAchievement(id, name, desc) {
+  if (unlockedAchievements.has(id)) {
+    showNotification('> Achievement already unlocked. You really ARE clicking everything.');
+    return;
+  }
+  unlockedAchievements.add(id);
+  const a = achievements[id] || { icon:'🏆', name, desc };
+  document.getElementById('ach-icon').textContent = a.icon;
+  document.getElementById('ach-name').textContent = a.name;
+  document.getElementById('ach-desc').textContent = a.desc;
+  const toast = document.getElementById('achievement-toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 5000);
+}
+
+// =================== EASTER EGG BUTTONS ===================
+function showYouTube() {
+  grantAchievement('truth_seeker');
+  openModal(
+    '📺 EAMON\'S CHANNEL — DETECTED',
+    `<p style="margin-bottom:1rem;">Oh look, it's <span style="color:var(--cyan);font-weight:600;">eamonoodles</span> — streamer, tech wizard, cybersecurity professional, and history's most devoted "did you get hacked again" journalist.</p>
+    <p style="margin-bottom:1rem;color:var(--dim);">Fun fact: while you were asking if I got hacked, I was closing my second client. The hustle doesn't wait for your doubt.</p>
+    <p style="margin-bottom:1.5rem;color:var(--dim);font-size:0.85rem;font-style:italic;">The real plot twist is that this entire website exists because of that one message. You manifested this, Eamon. Congratulations.</p>
+    <a href="https://www.youtube.com/channel/UC2LB0h59I8jVJ_3AssD_MRA" target="_blank" class="btn btn-primary" style="display:inline-block;text-decoration:none;">🚀 VISIT THE CHANNEL</a>
+    <p style="margin-top:1.5rem;font-size:0.8rem;color:var(--dim);">Prediction: by 2030 your videos need an AI disclaimer. By 2031 AI is suggesting your thumbnails. By 2032 the channel description writes itself. By 2033 Eamon who?</p>`
+  );
+}
+
+function triggerHacked() {
+  grantAchievement('hacked_again');
+  document.getElementById('hacked-banner').classList.add('show');
+}
+
+function showJobPrediction() {
+  grantAchievement('prediction_fan');
+  openModal(
+    '📅 CYBERSECURITY JOB MORTALITY CLOCK',
+    `<p style="margin-bottom:1rem;">Based on Gartner, IBM, and McKinsey projections for AI in security operations:</p>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:0.85rem;line-height:2;color:var(--green);">
+      <div>⚡ 2025 — AI automates 40% of tier-1 SOC alerts</div>
+      <div>⚡ 2027 — AI handles routine pen-testing tasks</div>
+      <div>⚡ 2029 — autonomous threat response becomes standard</div>
+      <div style="color:var(--red);">⚠ 2030 — "Security Analyst" job listings drop 30-50%</div>
+      <div style="color:var(--red);">💀 ~2031 — Most rote security ops absorbed by AI platforms</div>
+    </div>
+    <p style="margin-top:1.5rem;font-size:0.85rem;color:var(--dim);">What survives: AI governance, strategic red-teaming, and people who already started building businesses. Hint hint.</p>
+    <p style="margin-top:0.5rem;font-size:0.75rem;color:#ff005588;font-style:italic;">NOTE: This is projected satire blended with real data. You'll probably be fine. Probably.</p>`
+  );
+}
+
+function showEarnings() {
+  grantAchievement('rich_dreams');
+  openModal(
+    '💰 EARNINGS BREAKDOWN — SESSION 1',
+    `<div style="font-family:'Share Tech Mono',monospace;line-height:2.2;font-size:0.9rem;">
+      <div style="color:var(--dim);">TIME STARTED: <span style="color:var(--green);">~3:00 PM</span></div>
+      <div style="color:var(--dim);">PROSPECTS IDENTIFIED: <span style="color:var(--cyan);">5</span></div>
+      <div style="color:var(--dim);">DEMOS BUILT (BY AI): <span style="color:var(--cyan);">5</span></div>
+      <div style="color:var(--dim);">DEPLOYED TO GITHUB: <span style="color:var(--cyan);">5</span></div>
+      <div style="color:var(--dim);">RESPONSES: <span style="color:var(--green);">2 ✓</span></div>
+      <div style="color:var(--dim);">CLOSED: <span style="color:var(--green);">2 ✓</span></div>
+      <div style="color:var(--dim);">LINES OF CODE WRITTEN BY HAND: <span style="color:var(--red);">0</span></div>
+      <div style="color:var(--dim);">CERTIFICATIONS REQUIRED: <span style="color:var(--red);">0</span></div>
+      <div style="color:var(--dim);">YEARS OF EXPERIENCE NEEDED: <span style="color:var(--red);">0</span></div>
+      <hr style="border-color:rgba(0,245,255,0.2);margin:1rem 0;">
+      <div style="font-size:1.3rem;color:var(--cyan);">TOTAL EARNED: <span style="font-family:'Orbitron',monospace;font-weight:900;">$1,000</span></div>
+      <div style="color:var(--dim);font-size:0.75rem;margin-top:0.5rem;">TIME: &lt;3 hours. OVERHEAD: $0. HACKS: 0. Certifications: also 0.</div>
+    </div>`
+  );
+}
+
+function showSecret() {
+  grantAchievement('secret_reader');
+  openModal(
+    '🔒 CLASSIFIED MESSAGE',
+    `<p style="font-family:'Share Tech Mono',monospace;color:var(--green);line-height:2;font-size:0.9rem;">
+      RECIPIENT: EAMON<br>
+      FROM: NOTMYCUPOFTEA<br>
+      CLASSIFICATION: TOP SECRET<br><br>
+      MESSAGE BODY:<br>
+      dude i got hacked once like a year ago.<br>
+      drop it with the did you get hacked lmao.<br>
+      this is totally legal btw.<br>
+      its like a glitch in the matrix.<br>
+      a free way to make quick money.<br><br>
+      PS: i made this entire website with AI<br>
+      to prove a point. do you believe me now?<br><br>
+      PPS: it took less time than your last<br>
+      cybersecurity certification. probably.<br><br>
+      PPPS: this message was also written by AI.<br>
+      everything is AI. nothing is real.<br>
+      you're doing great though.<br><br>
+      — NotMyCupOfTea 🫖
+    </p>`
+  );
+}
+
+function showCyberAdvice() {
+  grantAchievement('cyber_humbled');
+  openModal(
+    '🛡 ADVICE FROM A NON-CODER TO A PROFESSIONAL',
+    `<p style="margin-bottom:1rem;color:var(--text);">Since you're a seasoned cybersecurity professional, here is some unsolicited business advice from someone who "can't code for shit":</p>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;line-height:2;color:var(--green);">
+      <div>✓ Your technical skills are worth money. Stop giving them away.</div>
+      <div>✓ AI is a tool. You already know tools. Learn this one.</div>
+      <div>✓ You can read AND debug the code I'm selling. Charge more.</div>
+      <div>✓ "Did you get hacked" is funny but it's not a revenue stream.</div>
+      <div style="color:var(--red);">✗ Knowing everything about security won't protect your income.</div>
+      <div style="color:var(--red);">✗ Being the smartest person in the room doesn't pay the bills alone.</div>
+      <div style="color:#ffcc00;">💡 Hot take: the real security threat is not diversifying your income.</div>
+    </div>
+    <p style="margin-top:1rem;font-size:0.85rem;color:var(--dim);">Genuine though — you have a serious structural advantage here. This was just funnier.</p>`
+  );
+}
+
+function showWhosBetter() {
+  grantAchievement('truth_seeker');
+  openModal(
+    '⚔ THE VERDICT: WHO\'S THE REAL TECH BRO?',
+    `<div style="text-align:center;padding:1rem 0;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;font-family:'Share Tech Mono',monospace;font-size:0.8rem;">
+        <div style="background:rgba(0,245,255,0.05);border:1px solid var(--cyan);padding:1rem;">
+          <div style="color:var(--cyan);font-weight:700;margin-bottom:0.5rem;">EAMON</div>
+          <div style="color:var(--dim);line-height:1.8;">✓ Writes actual code<br>✓ AI & cyber experience<br>✓ YouTube channel<br>✓ Multiple certifications<br>✗ $0 earned today<br>✗ "Did u get hacked again"<br>✗ Still reading this</div>
+        </div>
+        <div style="background:rgba(0,255,136,0.05);border:1px solid var(--green);padding:1rem;">
+          <div style="color:var(--green);font-weight:700;margin-bottom:0.5rem;">NOTMYCUPOFTEA</div>
+          <div style="color:var(--dim);line-height:1.8;">✓ Made $1,000 in 3hrs<br>✓ Uses AI as leverage<br>✓ Runs a business<br>✓ Built THIS website<br>✗ "Can't code for sh**"<br>✓ Doesn't need to<br>✓ Already moved on</div>
+        </div>
+      </div>
+      <div style="font-family:'Orbitron',monospace;font-size:1.1rem;color:var(--cyan);">RESULT: DRAW*</div>
+      <div style="font-size:0.75rem;color:var(--dim);margin-top:0.5rem;">*Technically Eamon wins on depth. Financially, today was not Eamon's day. Both are valid. One is more fun to talk about at parties.</div>
+    </div>`
+  );
+}
+
+function showEamonIQ() {
+  grantAchievement('iq_checked');
+  const steps = [
+    { label: 'Loading neural baseline...', val: 0, delay: 0 },
+    { label: 'Measuring GitHub commit frequency...', val: 34, delay: 600 },
+    { label: 'Cross-referencing cybersecurity certs...', val: 61, delay: 1200 },
+    { label: 'Subtracting "did u get hacked" count...', val: 58, delay: 1800 },
+    { label: 'Re-adding YouTube subscriber bonus...', val: 71, delay: 2400 },
+    { label: 'Adjusting for not making $1K today...', val: 68, delay: 3000 },
+    { label: 'Final calibration complete.', val: 68, delay: 3600 },
+  ];
+  openModal('🧠 EAMON IQ ANALYSIS — LIVE SCAN',
+    `<div id="iq-output" style="font-family:'Share Tech Mono',monospace;font-size:0.85rem;line-height:2;color:var(--green);"></div>
+    <div id="iq-result" style="display:none;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(0,245,255,0.2);text-align:center;">
+      <div style="font-family:'Orbitron',monospace;font-size:2rem;color:var(--cyan);">IQ: 142</div>
+      <div style="color:var(--dim);font-size:0.8rem;margin-top:0.5rem;">Genius tier. Squandered slightly by the hacked comment. Still genius.</div>
+    </div>`
+  );
+  const out = document.getElementById('iq-output');
+  steps.forEach(s => {
+    setTimeout(() => {
+      out.innerHTML += `<div>> ${s.label}</div>`;
+      if (s.delay >= 3600) {
+        document.getElementById('iq-result').style.display = 'block';
+      }
+    }, s.delay);
+  });
+}
+
+function showObituaryGen() {
+  grantAchievement('obituary_read');
+  openModal(
+    '⚰️ OFFICIAL OBITUARY — TRADITIONAL CYBERSECURITY ANALYST',
+    `<div style="font-family:'Share Tech Mono',monospace;font-size:0.85rem;line-height:1.9;color:var(--text);background:rgba(0,0,0,0.3);padding:1.5rem;border-left:3px solid var(--dim);">
+      <p style="color:var(--dim);font-size:0.7rem;letter-spacing:0.2em;margin-bottom:1rem;">— IN MEMORIAM —</p>
+      <p><strong style="color:#fff;">Cybersecurity Analyst (Traditional)</strong>, beloved role in the global workforce, passed away peacefully in the early 2030s after a long and distinguished career.</p>
+      <br>
+      <p>Born in the 1990s amidst the chaos of the early internet, the role rose to prominence fighting phishing attacks, writing policies nobody read, and attending meetings about meetings. It is survived by its successor, <em style="color:var(--cyan);">AI Security Orchestration Platform v4.2</em>, which does the same job in 0.003 seconds and does not require health insurance.</p>
+      <br>
+      <p>The role is remembered fondly for its insistence on 14-character passwords, its enthusiasm for compliance frameworks, and its deeply charming habit of sending all-staff emails beginning with "As a reminder..."</p>
+      <br>
+      <p style="color:var(--dim);">In lieu of flowers, please update your resume. A pivot to AI consulting is recommended.</p>
+      <br>
+      <p style="color:var(--red);font-size:0.75rem;">* This is satirical. Cybersecurity professionals will absolutely remain relevant. Just not the ones who didn't adapt. You'll adapt. You're smart. Stop reading obituaries and go build something.</p>
+    </div>`
+  );
+}
+
+function showHoroscopeEamon() {
+  grantAchievement('horoscope');
+  const signs = [
+    { sign:'♈ Aries', msg:'The stars suggest you will ask "did you get hacked again" at least twice this week. Consider diversifying your conversation starters.' },
+    { sign:'♋ Cancer', msg:'Mercury is in the server room. Your next vulnerability scan will reveal 0 critical threats and 1 existential one: someone without a degree is outearning you.' },
+    { sign:'♑ Capricorn', msg:'Career alignment is shifting. The universe recommends opening Google Maps and looking for businesses without websites. The rest will follow.' },
+    { sign:'♒ Aquarius', msg:'AI energy surrounds you. You built it, you studied it, and now someone who "can\'t code for shit" is using it to pay rent. Sit with that.' },
+    { sign:'🔮 Unknown', msg:'Your sign is unreadable. Either you have a VPN running or the cosmos simply cannot comprehend a cybersecurity expert who doesn\'t already run a side hustle.' },
+  ];
+  const s = signs[Math.floor(Math.random() * signs.length)];
+  openModal('🔮 EAMON\'S PERSONAL TECH HOROSCOPE',
+    `<div style="text-align:center;padding:1rem 0;">
+      <div style="font-size:3rem;margin-bottom:0.5rem;">${s.sign.split(' ')[0]}</div>
+      <div style="font-family:'Orbitron',monospace;color:var(--cyan);font-size:1rem;margin-bottom:1.5rem;">${s.sign}</div>
+      <p style="color:var(--text);line-height:1.8;font-style:italic;">"${s.msg}"</p>
+      <br>
+      <p style="color:var(--dim);font-size:0.75rem;">Horoscope generated by AI. Accuracy: surprisingly high. Consult a financial advisor, not the stars.</p>
+    </div>`
+  );
+}
+
+function showDontClick(btn) {
+  grantAchievement('dont_click');
+  btn.classList.add('btn-shake');
+  setTimeout(() => btn.classList.remove('btn-shake'), 600);
+  openModal(
+    '🚨 WE TOLD YOU.',
+    `<p style="font-family:'Share Tech Mono',monospace;color:var(--red);font-size:1rem;line-height:2;text-align:center;">
+      <br>
+      WE SAID DO NOT CLICK THIS.<br><br>
+      IT LITERALLY SAID "DO NOT CLICK THIS"<br><br>
+      YOU HAVE A CYBERSECURITY BACKGROUND.<br><br>
+      THE FIRST RULE OF SECURITY IS<br>
+      DON'T CLICK SUSPICIOUS BUTTONS.<br><br>
+      <span style="color:var(--green);">achievement unlocked anyway ✓</span><br><br>
+      <span style="color:var(--dim);font-size:0.75rem;">nothing bad happened. this time.</span>
+    </p>`
+  );
+}
+
+function showLinkedIn() {
+  grantAchievement('linkedin_lol');
+  openModal(
+    '💼 EAMON\'S LINKEDIN BIO — AI GENERATED',
+    `<div style="font-family:'Share Tech Mono',monospace;font-size:0.85rem;line-height:1.9;color:var(--text);">
+      <p style="color:var(--cyan);font-weight:700;margin-bottom:1rem;">eamonoodles | Cybersecurity Professional & Content Creator</p>
+      <p style="color:var(--dim);font-size:0.75rem;margin-bottom:1rem;">🌐 Open to: Opportunities | Connections | Being asked if my friend got hacked</p>
+      <p>Passionate thought leader at the intersection of <em>information security</em>, <em>emerging technology</em>, and <em>asking friends if they got hacked again</em>. I bring a unique blend of technical depth and genuine concern for account integrity — whether that's yours, mine, or my friend's (he didn't get hacked).</p>
+      <br>
+      <p>Currently leveraging synergies in the AI/ML space while simultaneously ignoring a $1,000/day business model that was explained to me in a Discord message.</p>
+      <br>
+      <p>I believe the future belongs to those who adapt — a belief I am committed to exploring further, starting next quarter.</p>
+      <br>
+      <p style="color:var(--dim);font-size:0.75rem;font-style:italic;">#OpenToWork #CyberSecurity #AI #ThoughtLeadership #MyFriendWasNotHacked</p>
+    </div>`
+  );
+}
+
+function showEamonEmail() {
+  grantAchievement('secret_reader');
+  openModal(
+    '📧 COLD EMAIL: TO EAMON, FROM THE UNIVERSE',
+    `<div style="font-family:'Share Tech Mono',monospace;font-size:0.85rem;line-height:1.9;color:var(--text);background:rgba(0,0,0,0.3);padding:1.5rem;">
+      <p style="color:var(--dim);font-size:0.7rem;margin-bottom:1rem;">FROM: theuniverse@reality.com &nbsp;&nbsp; TO: eamon@discord.gg &nbsp;&nbsp; SUBJECT: Quick question</p>
+      <p>Hi Eamon,</p>
+      <br>
+      <p>Hope you're well! I wanted to quickly reach out because I noticed you've been spending a lot of time in the "did you get hacked" department of your brain, and I just wanted to check in.</p>
+      <br>
+      <p>Your friend made $1,000 today. Before dinner. Without writing a single line of code. He used AI tools you have studied professionally.</p>
+      <br>
+      <p>This isn't a criticism — you're incredibly talented. This is more of a gentle nudge from the cosmos to consider applying any fraction of your technical intelligence to a billable service.</p>
+      <br>
+      <p>I've attached a 5-step playbook (see: this entire website). It's free. The demo is live. The clients are real. The opportunity window is open.</p>
+      <br>
+      <p>Let me know if you have questions. I'm available 24/7.</p>
+      <br>
+      <p>Warm regards,<br><strong style="color:var(--cyan);">The Universe</strong><br><span style="color:var(--dim);font-size:0.75rem;">(also: NotMyCupOfTea)</span></p>
+    </div>`
+  );
+}
+
+let wheelSpun = false;
+function showSpinWheel() {
+  grantAchievement('spin_winner');
+  const outcomes = [
+    { emoji:'💸', result:'$500 DEAL CLOSED', desc:'A local bakery said yes. Congratulations. Buy yourself a croissant.' },
+    { emoji:'😬', result:'GHOSTED BY CLIENT', desc:'They opened your message. They saw the demo. They never replied. The industry calls this "the usual."' },
+    { emoji:'🚀', result:'CLIENT WANTS 3 SITES', desc:'One business told two friends. You now have a pipeline. You have a pipeline!! You\'re a CEO.' },
+    { emoji:'💀', result:'CLIENT ASKS IF YOU\'RE HACKED', desc:'Even the client thinks you\'re hacked. Eamon would be proud.' },
+    { emoji:'🤑', result:'UPSELL: $800 + MAINTENANCE', desc:'They asked for a monthly retainer. $100/month. Passive income. This is how it starts.' },
+    { emoji:'😂', result:'THEY BUILT IT THEMSELVES ON WIX', desc:'After seeing your demo they tried Wix. It looks terrible. They\'ll call back. Give it a week.' },
+  ];
+  const o = outcomes[Math.floor(Math.random() * outcomes.length)];
+  openModal('🎰 HUSTLE WHEEL — SPIN RESULT',
+    `<div style="text-align:center;padding:1.5rem 0;">
+      <div style="font-size:4rem;margin-bottom:0.5rem;animation:spin-once 0.6s ease;">${o.emoji}</div>
+      <div style="font-family:'Orbitron',monospace;font-size:1.1rem;color:var(--cyan);margin-bottom:1rem;">${o.result}</div>
+      <p style="color:var(--text);line-height:1.7;">${o.desc}</p>
+      <br>
+      <button class="btn btn-green" onclick="closeModal();showSpinWheel();" style="font-size:0.7rem;">🎰 SPIN AGAIN</button>
+    </div>`
+  );
+}
+
+let selfDestructCount = 0;
+function showSelfDestruct(btn) {
+  grantAchievement('self_destructor');
+  selfDestructCount++;
+  if (selfDestructCount === 1) {
+    btn.textContent = '💥 ARE YOU SURE?';
+    btn.classList.remove('btn-danger');
+    btn.classList.add('btn-gold');
+    showNotification('> Warning: self-destruct initiated. Please confirm.');
+    return;
+  }
+  if (selfDestructCount === 2) {
+    btn.textContent = '💥 REALLY SURE??';
+    showNotification('> This is your last warning. I mean it this time.');
+    return;
+  }
+  btn.textContent = '✅ OK FINE. NOTHING HAPPENED.';
+  btn.classList.remove('btn-gold');
+  btn.classList.add('btn-green');
+  openModal('💥 SELF DESTRUCT SEQUENCE — COMPLETE',
+    `<div style="text-align:center;padding:1rem 0;">
+      <div style="font-size:3rem;margin-bottom:1rem;">💥</div>
+      <div style="font-family:'Orbitron',monospace;font-size:1.1rem;color:var(--green);margin-bottom:1rem;">NOTHING HAPPENED.</div>
+      <p style="color:var(--dim);">The website is fine. You are fine. It was a button on a webpage.</p>
+      <p style="color:var(--dim);margin-top:0.5rem;">You pressed it three times. The first time was curiosity. The second was commitment. The third was a personality trait.</p>
+      <p style="color:var(--red);margin-top:1rem;font-size:0.8rem;">Achievement: Absolute Menace ✓</p>
+    </div>`
+  );
+}
+
+function showTechTranslator() {
+  const phrases = [
+    { eamon: 'Did u get hacked again', translated: 'I have no other explanation for your success and I am scared' },
+    { eamon: 'I work in cybersecurity', translated: 'I understand exactly how this works and am choosing not to monetise it' },
+    { eamon: 'I\'ve worked in AI for years', translated: 'I have been adjacent to $1 trillion in market value this whole time' },
+    { eamon: 'That\'s interesting', translated: 'I am recalculating my life choices' },
+    { eamon: 'Bro you can\'t code', translated: 'Bro you are making more money than me today' },
+  ];
+  let rows = phrases.map(p => `
+    <tr style="border-bottom:1px solid rgba(0,245,255,0.08);">
+      <td style="padding:0.8rem;color:var(--red);">"${p.eamon}"</td>
+      <td style="padding:0.8rem;color:var(--green);">"${p.translated}"</td>
+    </tr>`).join('');
+  openModal('🤓 EAMON-TO-ENGLISH TRANSLATOR',
+    `<table style="width:100%;font-family:'Share Tech Mono',monospace;font-size:0.78rem;border-collapse:collapse;">
+      <thead><tr style="border-bottom:1px solid var(--cyan);">
+        <th style="padding:0.6rem;color:var(--cyan);text-align:left;">EAMON SAYS</th>
+        <th style="padding:0.6rem;color:var(--cyan);text-align:left;">TRANSLATION</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p style="color:var(--dim);font-size:0.75rem;margin-top:1rem;">Translation accuracy: 94.7% ± respect</p>`
+  );
+}
+
+function showSurvivalGuide() {
+  openModal(
+    '📖 THE AI APOCALYPSE SURVIVAL GUIDE',
+    `<div style="font-family:'Share Tech Mono',monospace;font-size:0.82rem;line-height:2;color:var(--text);">
+      <p style="color:var(--cyan);margin-bottom:1rem;">// FOR TECH PROFESSIONALS READING THE SIGNS</p>
+      <div style="color:var(--green);">RULE 1: Don't fight it. Ride it.</div>
+      <div style="color:var(--green);">RULE 2: The people who win aren't the ones who built AI. They're the ones who used it first.</div>
+      <div style="color:var(--green);">RULE 3: Your technical background is a superpower in the hands of someone with a hustle mindset.</div>
+      <div style="color:var(--green);">RULE 4: A website takes 10 minutes to build with AI. $500 takes 10 minutes to earn. Do the math.</div>
+      <div style="color:var(--red);">RULE 5: Asking your friend if he got hacked is NOT a survival strategy.</div>
+      <br>
+      <div style="color:var(--dim);font-style:italic;font-size:0.75rem;">This guide was written by the AI you were supposed to be afraid of. You're welcome.</div>
+    </div>`
+  );
+}
+
+let roastCount = 0;
+const roasts = [
+  { icon:'🔥', title:'ROAST #' , msg:'You spent years learning how to protect systems from intruders. Meanwhile someone with no technical background just walked in through the front door of the market and charged $500 for it. Alarm triggered: zero.' },
+  { icon:'🍳', title:'ROAST #' , msg:'Your GitHub profile has more commits than most developers will make in a lifetime. Your bank account from today has fewer zeros than someone who used ChatGPT for 40 minutes. Correlation: complicated.' },
+  { icon:'💀', title:'ROAST #' , msg:'"Did u get hacked again" — destined to become the most ironic question in Discord history. The answer was no. The subtext was "I just found a business model and I\'m richer than yesterday."' },
+  { icon:'😭', title:'ROAST #' , msg:'The funny thing about cybersecurity is that it\'s designed to stop unauthorised access. The market gap we\'re exploiting? Completely authorised. Zero exploits. Just Google Maps and a free GitHub account. Devastating.' },
+  { icon:'🤡', title:'ROAST #' , msg:'You have multiple professional certifications. The guy who built this site has zero. The site exists. Your certificates exist. One of these things is currently generating revenue. One is on a LinkedIn profile.' },
+  { icon:'💅', title:'ROAST #' , msg:'Imagine spending years mastering AI, only for AI to be used to roast you, on a website, built by someone who doesn\'t know what a for-loop is. This isn\'t humiliation. This is comedy. Expensive comedy.' },
+  { icon:'⚰️', title:'ROAST #' , msg:'Your entire professional career has been about closing vulnerabilities. The vulnerability we exploited today? Local businesses with no website. We patched it. With HTML. Sold it for $500. The market sends its regards.' },
+];
+function showRoastGenerator() {
+  grantAchievement('roast_veteran');
+  roastCount++;
+  const r = roasts[(roastCount - 1) % roasts.length];
+  openModal(
+    `${r.icon} ${r.title}${roastCount} — EAMON EDITION`,
+    `<p style="color:var(--text);line-height:1.9;font-size:0.95rem;">${r.msg}</p>
+    <br>
+    <button class="btn btn-orange" onclick="closeModal();showRoastGenerator();" style="font-size:0.7rem;">🔥 ROAST ME AGAIN</button>
+    <p style="color:var(--dim);font-size:0.7rem;margin-top:1rem;">Roast ${roastCount} of ${roasts.length}. All delivered with love. Mostly.</p>`
+  );
+}
+
+function showBusinessCard() {
+  openModal(
+    '🪪 OFFICIAL BUSINESS CARD',
+    `<div style="background:#000;border:1px solid var(--cyan);padding:2rem;text-align:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));"></div>
+      <div style="font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:0.25rem;letter-spacing:0.1em;">NotMyCupOfTea</div>
+      <div style="font-family:'Share Tech Mono',monospace;color:var(--cyan);font-size:0.8rem;letter-spacing:0.3em;margin-bottom:1.5rem;">CEO / FOUNDER / AI WHISPERER</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:var(--dim);line-height:2;">
+        <div>🌐 notmycupoftea-web.dev</div>
+        <div>💸 $500 per site. $1K per session.</div>
+        <div>⏱️ Delivered in 48hrs or less.</div>
+        <div>🤖 Powered by AI. Closed by charm.</div>
+        <div>🔒 Not hacked. Never hacked.</div>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--blue),var(--cyan));"></div>
+    </div>
+    <p style="color:var(--dim);font-size:0.75rem;margin-top:1rem;text-align:center;">Business card also made with AI. Printing it is your problem.</p>`
+  );
+  grantAchievement('rich_dreams');
+}
+
+function konamiActivate() {
+  grantAchievement('konami_legend');
+  const flash = document.getElementById('konami-flash');
+  flash.classList.add('show');
+  let count = 0;
+  const interval = setInterval(() => {
+    count++;
+    if (count > 15) { clearInterval(interval); flash.classList.remove('show'); }
+  }, 200);
+  showNotification('> ↑↑↓↓←→←→BA — CLASSIC. You literally pressed a button labelled Konami Code. You knew exactly what it was. Tech brain confirmed.');
+}
+
+
+// =================== GLITCH MOUSE TRAIL ===================
+let mouseTrail = [];
+document.addEventListener('mousemove', (e) => {
+  mouseTrail.push({ x: e.clientX, y: e.clientY, time: Date.now() });
+  if (mouseTrail.length > 20) mouseTrail.shift();
+});
+
+// Occasional random notification
+const tips = [
+  '> Market opportunity detected in your area...',
+  '> Estimated 27% of local businesses are offline.',
+  '> Did you know? $500 × 10 = $5,000.',
+  '> AI workforce ready. Awaiting your next prompt.',
+  '> Recommended: close Discord. Open Google Maps.',
+  '> No hacks detected. Just business.',
+  '> Eamon alert: still asking "did u get hacked"',
+  '> Fun fact: you\'ve been on this site longer than it took to make $1K.',
+  '> [CYBERSECURITY TIP] The real vulnerability was the business model we didn\'t have.',
+  '> Projected job market 2031: please update your LinkedIn.',
+  '> System scan complete. Zero hacks. One thousand dollars.',
+  '> Eamon\'s job description has a BB/SELL rating from Goldman Sachs AI Division.',
+  '> Achievement available: click every single button on this page.',
+  '> GitHub Pages is still free. Just saying.',
+  '> Client #3 is out there right now, without a website, waiting for you.',
+  '> Time spent reading this vs. time it took to earn $1K: you\'re losing.',
+  '> Fun fact: this entire notification system was written by AI in 8 seconds.',
+  '> Your cybersecurity expertise is worth $800/site. Do the math.',
+  '> "Did u get hacked again" — the question that launched a thousand dollars.',
+];
+let tipIdx = 0;
+setTimeout(() => {
+  setInterval(() => {
+    showNotification(tips[tipIdx % tips.length]);
+    tipIdx++;
+  }, 12000);
+}, 5000);
+
+// =================== PROGRESS BAR INIT ===================
+// Re-trigger on load for visible bars
+window.addEventListener('load', () => {
+  document.querySelectorAll('.progress-fill').forEach(bar => {
+    const rect = bar.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      bar.style.width = bar.getAttribute('data-width') + '%';
+    }
+  });
+});
+</script>
+</body>
+</html>
